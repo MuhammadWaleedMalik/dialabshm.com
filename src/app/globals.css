@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  
+  --primary: #15305b; /* Deep Navy Blue from Crysdiam */
+  --primary-hover: #0e2243;
+  --primary-foreground: #ffffff;
+  
+  --secondary: #e2e8f0;
+  --secondary-foreground: #15305b;
+  
+  --muted: #f8fafc;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+  
+  --accent: #d4af37; /* Premium Gold Accent for jewelry & diamonds */
+  --accent-blue: #0284c7; /* Sky Blue representing CVD plasma/diamonds */
+  --card-bg: #ffffff;
+  --card-border: #f1f5f9;
+  
+  --nav-bg: #15305b;
+  --footer-bg: #0e2243;
+  --footer-border: #1e293b;
+  --footer-text: #ffffff;
+  --footer-muted: #94a3b8;
+}
+
+.dark {
+  --background: #090e1a;
+  --foreground: #f1f5f9;
+  
+  --primary: #1e3a8a;
+  --primary-hover: #172554;
+  --primary-foreground: #ffffff;
+  
+  --secondary: #1e293b;
+  --secondary-foreground: #f1f5f9;
+  
+  --muted: #0f172a;
+  --muted-foreground: #94a3b8;
+  --border: #1e293b;
+  
+  --accent: #f59e0b; /* Bright Amber/Gold */
+  --accent-blue: #38bdf8; /* Bright Cyan/Sky Blue for CVD Plasma Glow */
+  --card-bg: #0f172a;
+  --card-border: #1e293b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-blue: var(--accent-blue);
+  --color-card: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-nav: var(--nav-bg);
+  --color-footer: var(--footer-bg);
+  --color-footer-border: var(--footer-border);
+  --color-footer-foreground: var(--footer-text);
+  --color-footer-muted: var(--footer-muted);
+  
+  --font-sans: "Outfit", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  @apply antialiased;
+}
+
+/* Custom premium hover and animation effects */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--accent);
+  transform-origin: bottom right;
+  transition: transform 0.25s ease-out;
+}
+
+.nav-link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* CVD Diamond Plasma Glow Effect */
+.plasma-glow {
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.2), 0 0 40px rgba(56, 189, 248, 0.1);
+}
+
+.plasma-glow-hover:hover {
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.4), 0 0 60px rgba(56, 189, 248, 0.2);
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+/* Custom Webkit scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Dropdown Submenu transition helper */
+.dropdown-menu-transition {
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
