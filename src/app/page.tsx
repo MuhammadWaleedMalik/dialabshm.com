@@ -402,10 +402,10 @@ export default function HomePage() {
               <div className="row logo-left">
                 <div className="col-md-2 col-sm-3 col-xs-4">
                   <div className="logo">
-                    <Link className="main_sticky_main_l" href="/" title="Ningbo Crysdiam Technology Co., Ltd.">
-                      <img src="https://shopcdnpro.grainajz.com/category/43456/877/e59a5f2c6699721ef8d26dce1c89456c/logo%E6%A8%AA%E7%89%88.png" alt="Ningbo Crysdiam Technology Co., Ltd." width="200" height="60" />
+                    <Link className="main_sticky_main_l" href="/" title="dialabshm.com">
+                      <img src="/dialabshm.png" alt="dialabshm.com" width="200" height="60" />
                     </Link>
-                    <Link className="main_sticky_l" href="/" title="Ningbo Crysdiam Technology Co., Ltd.">
+                    <Link className="main_sticky_l" href="/" title="dialabshm.com">
                       <img src="https://shopcdnpro.grainajz.com/templates/43456/877/d1640a32-5521-4efd-8b1b-dda8c6ee8a1f-logo%20png%E6%96%87%E4%BB%B6-%E8%8B%B1%E6%96%87.png" alt="index-0" width="200" height="60" />
                     </Link>
                   </div>
@@ -461,8 +461,8 @@ export default function HomePage() {
             <div className="col-12">
               <div className="mobilemenu_con">
                 <div className="mobile_menu_logo text-center">
-                  <Link href="/" title="Ningbo Crysdiam Technology Co., Ltd." aria-label="Ningbo Crysdiam Technology Co., Ltd.">
-                    <img src="https://shopcdnpro.grainajz.com/category/43456/877/e59a5f2c6699721ef8d26dce1c89456c/logo%E6%A8%AA%E7%89%88.png" alt="Ningbo Crysdiam Technology Co., Ltd." width="150" height="45" />
+                  <Link href="/" title="dialabshm.com" aria-label="dialabshm.com">
+                    <img src="/dialabshm.png" alt="dialabshm.com" width="150" height="45" />
                   </Link>
                 </div>
                 <div className="mobile_menu_option">
@@ -625,7 +625,7 @@ export default function HomePage() {
           <em>ABOUT US</em>
           <h5>We grow New Brilliance Diamond for you!</h5>
           <div className="t">
-            Established in 2013, Ningbo Crysdiam Technology Co., Ltd. is specialized in industrial production and high-end application R&amp;D of CVD lab-grown diamonds. It ranks as a leading producer in terms of production scale and technological level.
+            DiaLabSHM presents lab-grown diamond specifications, cutting options, and grades for comparison before an inquiry.
           </div>
           <Link className="more" href="/about">Read More</Link>
         </div>
@@ -737,7 +737,7 @@ export default function HomePage() {
                 <div className="widget widget_twr_description_widget">
                   <div className="solarsun-description-area">
                     <Link href="/">
-                      <img src="https://shopcdnpro.grainajz.com/877/upload/sort/0dc863dfafb06b65160993c111f8408bc176d7c5345b3a4a912b2fe2fd7fc01a.png" alt="logo" width="200" height="60" />
+                      <img src="/dialabshm.png" alt="logo" width="200" height="60" />
                     </Link>
                     <p>As a leading CVD lab-grown diamond producer, Crysdiam is providing high-quality products used in jewelry industry and various high-tech fields.</p>
                     <div className="social-icons">
@@ -811,7 +811,7 @@ export default function HomePage() {
             <div className="row">
               <div className="col-lg-12 col-md-6">
                 <div className="copy-right-text">
-                  <p>Copyright © Ningbo Crysdiam Technology Co., Ltd. All Rights Reserved | <Link href="/privacy">Privacy Policy</Link></p>
+                  <p>Copyright © dialabshm.com All Rights Reserved | <Link href="/privacy">Privacy Policy</Link></p>
                 </div>
               </div>
             </div>

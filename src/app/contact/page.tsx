@@ -217,8 +217,8 @@ export default function ContactPage() {
             <div className="col-12">
               <div className="mobilemenu_con">
                 <div className="mobile_menu_logo text-center">
-                  <Link href="/" title="Ningbo Crysdiam Technology Co., Ltd." aria-label="Ningbo Crysdiam Technology Co., Ltd.">
-                    <img src="https://shopcdnpro.grainajz.com/category/43456/877/e59a5f2c6699721ef8d26dce1c89456c/logo%E6%A8%AA%E7%89%88.png" alt="Ningbo Crysdiam Technology Co., Ltd." width="150" height="45" />
+                  <Link href="/" title="dialabshm.com" aria-label="dialabshm.com">
+                    <img src="/dialabshm.png" alt="dialabshm.com" width="150" height="45" />
                   </Link>
                 </div>
                 <div className="mobile_menu_option">
@@ -248,7 +248,7 @@ export default function ContactPage() {
                   <div className="col-lg-12">
                     <form onSubmit={handleSubmit} className="inqury-form form" id="inqury-form" noValidate>
                       <input type="hidden" name="form_id" value="25058500301787" />
-                      <input type="hidden" value="Contact - Ningbo Crysdiam Technology Co., Ltd." id="pagetitle" name="pagetitle" />
+                      <input type="hidden" value="Contact - dialabshm.com" id="pagetitle" name="pagetitle" />
                       <div className="input-wrap text-wrap full">
                         <div className="input-label required">Name</div>
                         <div className="input-wrap-box">
