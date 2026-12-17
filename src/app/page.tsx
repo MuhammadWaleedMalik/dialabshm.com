@@ -320,7 +320,7 @@ export default function HomePage() {
                       <i className="qico qico-shouji2"></i>
                       +86 13515887660
                     </a>
-                    <a href="mailto:dialabshm@info.com" aria-label="trade@crysdiam.com">
+                    <a href="mailto:contact@dialabshm.invalid" aria-label="trade@crysdiam.com">
                       <i className="qico qico-youxiang"></i>
                       trade@crysdiam.com
                     </a>
@@ -689,7 +689,7 @@ export default function HomePage() {
           <img src="https://shopcdnpro.grainajz.com/category/43456/877/21a68e3c747e541b8fbd97e42e206a9d/9b062389d5bd508053f0e56cd6079d4b1b1456faaea289557b824abc79b05da1.png" alt="Inquiry" />
           <span>Inquiry</span>
         </Link>
-        <a href="mailto:dialabshm@info.com" rel="nofollow" aria-label="Email" className="text">
+        <a href="mailto:contact@dialabshm.invalid" rel="nofollow" aria-label="Email" className="text">
           <img src="https://shopcdnpro.grainajz.com/category/43456/877/b6afa91d9961e75d3fc5a93b3cdeb340/848a08f29dbbb5395d0480d3156a00577f35a86f24a9dca2f169bd67b065f92f_%E5%89%AF%E6%9C%AC.png" alt="Email" />
           <span>Email</span>
         </a>
@@ -780,7 +780,7 @@ export default function HomePage() {
                         </div>
                         <div className="footer_s_inner">
                           <div className="footer-sociala-icon"><i className="qico qico-youxiang"></i></div>
-                          <div className="footer-sociala-info"><p><a href="mailto:dialabshm@info.com">trade@crysdiam.com</a></p></div>
+                          <div className="footer-sociala-info"><p><a href="mailto:contact@dialabshm.invalid">trade@crysdiam.com</a></p></div>
                         </div>
                       </div>
                     </div>
