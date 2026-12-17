@@ -302,7 +302,7 @@ export default function HomePage() {
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M98PRKMR" height="0" width="0" style={{ display: 'none', visibility: 'hidden' }}></iframe>
       </noscript>
 
-      <h1 style={{ display: 'none' }}>CVD rough diamond, CVD polished diamond, CVD diamond jewelry Supplier - Ningbo Crysdiam</h1>
+      <h1 style={{ display: 'none' }}>DiaLabSHM lab-grown diamond catalog</h1>
 
       {/* ==================== HEADER (same as contact) ==================== */}
       <div className="solarsun_head em40_header_area_main">
@@ -492,7 +492,7 @@ export default function HomePage() {
                   <div className="col-lg-12">
                     <form onSubmit={handleSubmit} className="inqury-form form" id="inqury-form" noValidate>
                       <input type="hidden" name="form_id" value="25058500301787" />
-                      <input type="hidden" value="CVD rough diamond, CVD polished diamond, CVD diamond jewelry Supplier - Ningbo Crysdiam" id="pagetitle" name="pagetitle" />
+                      <input type="hidden" value="DiaLabSHM lab-grown diamond catalog" id="pagetitle" name="pagetitle" />
                       <div className="input-wrap text-wrap full">
                         <div className="input-label required">Name</div>
                         <div className="input-wrap-box">
@@ -572,15 +572,15 @@ export default function HomePage() {
               <a href="/contact"><div className="t"></div></a>
             </div>
             <div className="swiper-slide">
-              <img src="https://shopcdnpro.grainajz.com/category/43456/877/da960979e19046e1ea95eb3eccb047f9/1-1-1.jpg" alt="CVD rough diamond, CVD polished diamond, CVD diamond jewelry Supplier - Ningbo Crysdiam" width="1920" height="809" />
+              <img src="https://shopcdnpro.grainajz.com/category/43456/877/da960979e19046e1ea95eb3eccb047f9/1-1-1.jpg" alt="DiaLabSHM lab-grown diamond catalog" width="1920" height="809" />
               <a href="/diamond"><div className="t"></div></a>
             </div>
             <div className="swiper-slide">
-              <img src="https://shopcdnpro.grainajz.com/category/43456/877/034b6f972d3d95c7e132ff290f3ba225/1-1-2.jpg" alt="CVD rough diamond, CVD polished diamond, CVD diamond jewelry Supplier - Ningbo Crysdiam" width="1920" height="809" />
+              <img src="https://shopcdnpro.grainajz.com/category/43456/877/034b6f972d3d95c7e132ff290f3ba225/1-1-2.jpg" alt="DiaLabSHM lab-grown diamond catalog" width="1920" height="809" />
               <a href="/diamond"><div className="t"></div></a>
             </div>
             <div className="swiper-slide">
-              <img data-src="https://shopcdnpro.grainajz.com/category/43456/877/0aa6fdb2ca233295e421db9c606a78c6/1-1-3.jpg" alt="CVD rough diamond, CVD polished diamond, CVD diamond jewelry Supplier - Ningbo Crysdiam" width="1920" height="809" />
+              <img data-src="https://shopcdnpro.grainajz.com/category/43456/877/0aa6fdb2ca233295e421db9c606a78c6/1-1-3.jpg" alt="DiaLabSHM lab-grown diamond catalog" width="1920" height="809" />
               <a href="/diamond-material"><div className="t"></div></a>
             </div>
           </div>
@@ -693,10 +693,7 @@ export default function HomePage() {
           <img src="https://shopcdnpro.grainajz.com/category/43456/877/b6afa91d9961e75d3fc5a93b3cdeb340/848a08f29dbbb5395d0480d3156a00577f35a86f24a9dca2f169bd67b065f92f_%E5%89%AF%E6%9C%AC.png" alt="Email" />
           <span>Email</span>
         </a>
-        <a href="https://api.whatsapp.com/send?phone=85256072498" rel="nofollow" aria-label="WhatsApp" className="text" target="_blank">
-          <img src="https://shopcdnpro.grainajz.com/category/43456/877/87074735caa2751293ff7a7eb2b989a1/2dc16cc7a53ad481fa93bd7f75ac312e7bd733f19622f6aedf0fad3ecaaf5a8c.png" alt="WhatsApp" />
-          <span>WhatsApp</span>
-        </a>
+        <a href="/contact" className="inline-flex items-center gap-2 font-medium underline underline-offset-4">Contact us</a>
         <a rel="nofollow" aria-label="WeChat" className="wx">
           <img src="https://shopcdnpro.grainajz.com/category/43456/877/67345f2d769bd7a235b423f8879572a2/21545057d4d7501f2c32b733321c4a859e0d03d35f45d0873b8ebcb17b969e56.png" alt="WeChat" />
           <span>WeChat</span>
