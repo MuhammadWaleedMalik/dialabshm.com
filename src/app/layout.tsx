@@ -48,6 +48,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300">
+        <div data-domain-logo={true} style={{padding:"8px clamp(12px, 4vw, 56px)",borderBottom:"1px solid #d9dde3",background:"#fbfcfd",color:"#161d25"}}><a href="/" aria-label="dialabshm.com home" style={{display:"inline-flex",alignItems:"center",gap:8,color:"inherit",fontWeight:700,textDecoration:"none"}}><img src="/dialabshm.png" alt="" width="32" height="32" style={{objectFit:"contain"}} />dialabshm.com</a></div>
+        
         <ThemeProvider>
           <NotificationProvider>
             <AuthProvider>
