@@ -316,13 +316,13 @@ export default function HomePage() {
                       <i className="qico qico-address"></i>
                       No.998, Zhongguan Road, Zhenhai District, Ningbo, China
                     </a>
-                    <a href="tel:12345678" aria-label="+86 13515887660">
+                    <a href="tel:12345678" aria-label="12345678">
                       <i className="qico qico-shouji2"></i>
-                      +86 13515887660
+                      12345678
                     </a>
-                    <a href="mailto:contact@dialabshm.invalid" aria-label="trade@crysdiam.com">
+                    <a href="mailto:contact@dialabshm.invalid" aria-label="contact@dialabshm.invalid">
                       <i className="qico qico-youxiang"></i>
-                      trade@crysdiam.com
+                      contact@dialabshm.invalid
                     </a>
                   </p>
                 </div>
@@ -776,11 +776,11 @@ export default function HomePage() {
                         </div>
                         <div className="footer_s_inner">
                           <div className="footer-sociala-icon"><i className="qico qico-shouji2"></i></div>
-                          <div className="footer-sociala-info"><p><a href="tel:12345678">+86 13515887660</a></p></div>
+                          <div className="footer-sociala-info"><p><a href="tel:12345678">12345678</a></p></div>
                         </div>
                         <div className="footer_s_inner">
                           <div className="footer-sociala-icon"><i className="qico qico-youxiang"></i></div>
-                          <div className="footer-sociala-info"><p><a href="mailto:contact@dialabshm.invalid">trade@crysdiam.com</a></p></div>
+                          <div className="footer-sociala-info"><p><a href="mailto:contact@dialabshm.invalid">contact@dialabshm.invalid</a></p></div>
                         </div>
                       </div>
                     </div>

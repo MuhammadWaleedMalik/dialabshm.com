@@ -122,31 +122,31 @@ const locations = [
     title: "Ningbo, China (HQ)",
     add: "No.998, Zhongguan Road, Zhenhai district, Ningbo, China",
     tel: "12345678",
-    email: "trade@crysdiam.com"
+    email: "contact@dialabshm.invalid"
   },
   {
     title: "Shenzhen, China",
     add: "Room 4306, Block A, IBC Global Business Center, Buxin Road, Luohu District, Shenzhen, China",
     tel: "12345678",
-    email: "shenzhen@crysdiam.com"
+    email: "contact@dialabshm.invalid"
   },
   {
     title: "Hong Kong, China",
     add: "Unit No.11 10/F, Peninsula Square, No.18 Sung On Street, Hung Hom, Kowloon, Hong Kong, China",
     tel: "12345678",
-    email: "hk@crysdiam.com"
+    email: "contact@dialabshm.invalid"
   },
   {
     title: "New York, US",
     add: "Suite 1002a, 10th Floor, 589 Fifth Avenue, New York, US",
     tel: "12345678",
-    email: "newyork@crysdiam.com"
+    email: "contact@dialabshm.invalid"
   },
   {
     title: "Dubai, UAE",
     add: "Office 49-A39, Almas Tower, JLT, Dubai, UAE",
     tel: "12345678",
-    email: "dubai@crysdiam.com"
+    email: "contact@dialabshm.invalid"
   }
 ];
 

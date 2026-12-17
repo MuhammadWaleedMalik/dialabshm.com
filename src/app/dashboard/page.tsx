@@ -431,7 +431,7 @@ export default function DashboardPage() {
                         required
                         value={contactForm.phone}
                         onChange={handleContactChange}
-                        placeholder="+86 13515887660"
+                        placeholder="12345678"
                         className="pl-9 pr-3 py-2.5 w-full text-sm bg-slate-50 dark:bg-[#090e1a] border border-slate-200 dark:border-slate-800 focus:border-amber-500 focus:outline-none rounded-xl text-slate-888 dark:text-white transition-colors"
                       />
                     </div>

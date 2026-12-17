@@ -51,7 +51,7 @@ const DB_PATH = path.join(process.cwd(), "src", "lib", "db.json");
 
 // Default seeded contact information
 const DEFAULT_CONTACT_INFO: ContactInfo = {
-  phone: "+86 13515887660",
+  phone: "12345678",
   email: "trade@dialabshm.com",
   address: "No.998, Zhongguan Road, Zhenhai District, Ningbo, China",
   facebook: "https://www.facebook.com/ningbocrysdiam",
