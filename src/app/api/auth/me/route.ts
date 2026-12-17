@@ -40,7 +40,7 @@ export async function GET() {
     }
 
     // Regular user
-    const user = getUserById(decoded.userId);
+    const user = (await getUserById(decoded.userId));
     if (!user) {
       return NextResponse.json({ user: null });
     }

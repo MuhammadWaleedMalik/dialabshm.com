@@ -19,7 +19,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DiaLabSHM | CVD Lab-Grown Diamond Manufacturer & Technical Diamond Materials",
+  icons: {"icon":"/dialabshm.png"},
+
+  title: "dialabshm",
   description:
     "DiaLabSHM is a leading global producer of high-quality CVD lab-grown diamonds, single crystals, optical diamond windows, thermal management heat sinks, and MPCVD reactors.",
   keywords: [

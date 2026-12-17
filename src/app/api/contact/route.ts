@@ -7,7 +7,7 @@ const JWT_SECRET = process.env.JWT_SECRET || "super_secret_dialabshm_jwt_key_123
 
 export async function GET() {
   try {
-    const contact = getContactInfo();
+    const contact = (await getContactInfo());
     return NextResponse.json(contact);
   } catch (error) {
     console.error("Fetch contact error:", error);
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const updated = updateContactInfo(body);
+    const updated = (await updateContactInfo(body));
 
     return NextResponse.json({
       message: "Contact information updated successfully!",

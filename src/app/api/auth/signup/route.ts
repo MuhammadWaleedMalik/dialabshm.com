@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     }
 
     // Check if user already exists
-    const existingUser = getUserByEmail(emailLower);
+    const existingUser = (await getUserByEmail(emailLower));
     if (existingUser) {
       return NextResponse.json(
         { error: "A user with this email already exists" },
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
     const hashedPassword = await bcrypt.hash(password, salt);
 
     // Create the user
-    const newUser = createUser({
+    const newUser = (await createUser({
       name: name.trim(),
       email: emailLower,
       password: hashedPassword,
@@ -60,7 +60,7 @@ export async function POST(request: Request) {
       experience: experience.trim(),
       age: Number(age),
       role: "user",
-    });
+    }));
 
     // Create JWT token
     const token = jwt.sign(

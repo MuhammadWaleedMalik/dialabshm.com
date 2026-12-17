@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -8,6 +8,10 @@ import { useNotification } from "@/context/NotificationContext";
 import { FaEnvelope, FaLock, FaArrowRight } from "react-icons/fa";
 
 export default function LoginPage() {
+  return <Suspense fallback={<p>Loading sign-in…</p>}><LoginForm /></Suspense>;
+}
+
+function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { login, isLoggedIn, user } = useAuth();

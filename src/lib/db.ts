@@ -1,3 +1,4 @@
+import { MongoClient } from 'mongodb';
 import fs from "fs";
 import path from "path";
 
@@ -12,11 +13,11 @@ export interface CardDetails {
 export interface Subscription {
   package: "basic" | "standard" | "premium";
   status: "active" | "seized";
-  cardDetails: CardDetails;
   updatedAt: string;
 }
 
 export interface User {
+  demoCheckout?: boolean;
   id: string;
   name: string;
   email: string;
@@ -59,78 +60,87 @@ const DEFAULT_CONTACT_INFO: ContactInfo = {
   youtube: "https://www.youtube.com/@Ningbo_Crysdiam",
 };
 
-// Seed or initialize the DB
-function initializeDB(): DatabaseSchema {
-  try {
-    // Ensure folder exists
-    const dir = path.dirname(DB_PATH);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
+type StoredDatabase = {_id: string; version: number; data: DatabaseSchema};
+const revisions = new WeakMap<DatabaseSchema, number>();
+let mongo: Promise<MongoClient> | undefined;
 
-    if (fs.existsSync(DB_PATH)) {
-      const fileContent = fs.readFileSync(DB_PATH, "utf-8");
-      const parsed = JSON.parse(fileContent) as DatabaseSchema;
-      // Ensure structures are correct
-      if (!parsed.users) parsed.users = [];
-      if (!parsed.contactInfo) parsed.contactInfo = DEFAULT_CONTACT_INFO;
-      return parsed;
-    }
-  } catch (error) {
-    console.error("Failed to initialize database:", error);
-  }
-
-  const initialDB: DatabaseSchema = {
-    users: [],
-    contactInfo: DEFAULT_CONTACT_INFO,
-  };
-
-  try {
-    fs.writeFileSync(DB_PATH, JSON.stringify(initialDB, null, 2), "utf-8");
-  } catch (error) {
-    console.error("Failed to write initial database:", error);
-  }
-
-  return initialDB;
+async function records() {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) throw new Error('MONGODB_URI is required.');
+  mongo ??= new MongoClient(uri).connect().catch(error => { mongo = undefined; throw error; });
+  return (await mongo).db().collection<StoredDatabase>('application_state');
 }
 
-// Core DB Access Operations
-export function readDB(): DatabaseSchema {
-  return initializeDB();
+function cleanData(data: DatabaseSchema): DatabaseSchema {
+  const cleaned = JSON.parse(JSON.stringify(data, (key, value) =>
+    /^(cardDetails|cardInfo|cardCredentials|cardNumber|cardholder|cardholderName|nameOnCard|cardExpiry|cardCvc|cvv|cvc)$/i.test(key) ? undefined : value,
+  )) as DatabaseSchema;
+  const fields = cleaned.contactInfo as unknown as Record<string, unknown>;
+  if (fields) {
+    for (const key of Object.keys(fields)) {
+      if (key.toLowerCase().endsWith('email')) fields[key] = "dialabshm@info.com";
+      if (key.toLowerCase().includes('phone')) fields[key] = '12345678';
+      if (key === 'companyName') fields[key] = "dialabshm.com";
+    }
+  }
+  return cleaned;
 }
 
-export function writeDB(data: DatabaseSchema): void {
+async function firstState(): Promise<DatabaseSchema> {
+  const defaults: DatabaseSchema = {users: [], contactInfo: DEFAULT_CONTACT_INFO};
   try {
-    const dir = path.dirname(DB_PATH);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
-    fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), "utf-8");
+    const source = await fs.promises.readFile(DB_PATH, 'utf8');
+    const restored = JSON.parse(source) as Partial<DatabaseSchema>;
+    return cleanData({...defaults, ...restored});
   } catch (error) {
-    console.error("Failed to write to database:", error);
-    throw new Error("Database write error");
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    return cleanData(defaults);
   }
 }
 
+export async function readDB(): Promise<DatabaseSchema> {
+  const collection = await records();
+  let current = await collection.findOne({_id: 'site'});
+  if (!current) {
+    const data = await firstState();
+    await collection.updateOne({_id: 'site'}, {$setOnInsert: {version: 0, data}}, {upsert: true});
+    current = await collection.findOne({_id: 'site'});
+  }
+  if (!current) throw new Error('Database initialization failed.');
+  const data = cleanData(current.data);
+  revisions.set(data, current.version);
+  return data;
+}
+
+export async function writeDB(data: DatabaseSchema): Promise<void> {
+  const version = revisions.get(data);
+  if (version === undefined) throw new Error('A fresh database snapshot is required.');
+  const saved = await (await records()).updateOne({_id: 'site', version}, {$set: {data: cleanData(data)}, $inc: {version: 1}});
+  if (!saved.matchedCount) throw new Error('The account data changed. Retry the request.');
+  revisions.set(data, version + 1);
+}
 // Users Helpers
-export function getUsers(): User[] {
-  const db = readDB();
+export async function getUsers(): Promise<User[]> {
+  const db = (await readDB());
   return db.users;
 }
 
-export function getUserByEmail(email: string): User | undefined {
-  const db = readDB();
+export async function getUserByEmail(email: string): Promise<User | undefined> {
+  const db = (await readDB());
   return db.users.find((u) => u.email.toLowerCase() === email.toLowerCase());
 }
 
-export function getUserById(id: string): User | undefined {
-  const db = readDB();
+export async function getUserById(id: string): Promise<User | undefined> {
+  const db = (await readDB());
   return db.users.find((u) => u.id === id);
 }
 
-export function createUser(user: Omit<User, "id" | "createdAt" | "subscription">): User {
-  const db = readDB();
+export async function createUser(user: Omit<User, "id" | "createdAt" | "subscription">): Promise<User> {
+  const db = (await readDB());
   
+  if (db.users.some(existing => existing.email.toLowerCase() === user.email.toLowerCase())) {
+    throw new Error("This email already exists.");
+  }
   const newUser: User = {
     ...user,
     id: Math.random().toString(36).substring(2, 11) + Date.now().toString(36),
@@ -139,12 +149,12 @@ export function createUser(user: Omit<User, "id" | "createdAt" | "subscription">
   };
 
   db.users.push(newUser);
-  writeDB(db);
+  (await writeDB(db));
   return newUser;
 }
 
-export function updateUser(id: string, updates: Partial<Omit<User, "id" | "createdAt">>): User {
-  const db = readDB();
+export async function updateUser(id: string, updates: Partial<Omit<User, "id" | "createdAt">>): Promise<User> {
+  const db = (await readDB());
   const index = db.users.findIndex((u) => u.id === id);
   if (index === -1) {
     throw new Error("User not found");
@@ -155,12 +165,12 @@ export function updateUser(id: string, updates: Partial<Omit<User, "id" | "creat
     ...updates,
   };
 
-  writeDB(db);
+  (await writeDB(db));
   return db.users[index];
 }
 
-export function deleteUser(id: string): boolean {
-  const db = readDB();
+export async function deleteUser(id: string): Promise<boolean> {
+  const db = (await readDB());
   const initialLength = db.users.length;
   db.users = db.users.filter((u) => u.id !== id);
   
@@ -168,23 +178,23 @@ export function deleteUser(id: string): boolean {
     return false;
   }
   
-  writeDB(db);
+  (await writeDB(db));
   return true;
 }
 
 // Contact Info Helpers
-export function getContactInfo(): ContactInfo {
-  const db = readDB();
+export async function getContactInfo(): Promise<ContactInfo> {
+  const db = (await readDB());
   return db.contactInfo || DEFAULT_CONTACT_INFO;
 }
 
-export function updateContactInfo(info: Partial<ContactInfo>): ContactInfo {
-  const db = readDB();
+export async function updateContactInfo(info: Partial<ContactInfo>): Promise<ContactInfo> {
+  const db = (await readDB());
   db.contactInfo = {
     ...DEFAULT_CONTACT_INFO,
     ...(db.contactInfo || {}),
     ...info,
   };
-  writeDB(db);
+  (await writeDB(db));
   return db.contactInfo;
 }

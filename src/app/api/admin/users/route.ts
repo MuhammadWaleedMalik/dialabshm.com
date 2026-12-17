@@ -29,7 +29,7 @@ export async function GET() {
       );
     }
 
-    const users = getUsers();
+    const users = (await getUsers());
     
     // Omit passwords for safety
     const safeUsers = users.map(({ password, ...u }) => u);
@@ -63,7 +63,7 @@ export async function DELETE(request: Request) {
       );
     }
 
-    const deleted = deleteUser(id);
+    const deleted = (await deleteUser(id));
     if (!deleted) {
       return NextResponse.json(
         { error: "User not found." },

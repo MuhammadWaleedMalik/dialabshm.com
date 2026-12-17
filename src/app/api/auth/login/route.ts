@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     }
 
     // Regular user login
-    const user = getUserByEmail(emailLower);
+    const user = (await getUserByEmail(emailLower));
     if (!user) {
       return NextResponse.json(
         { error: "Invalid email or password" },

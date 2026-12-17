@@ -39,7 +39,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const user = getUserById(userId);
+    const user = (await getUserById(userId));
     if (!user) {
       return NextResponse.json(
         { error: "User not found." },
@@ -58,13 +58,13 @@ export async function POST(request: Request) {
     const currentStatus = user.subscription.status;
     const newStatus = currentStatus === "active" ? "seized" : "active";
 
-    const updatedUser = updateUser(userId, {
+    const updatedUser = (await updateUser(userId, {
       subscription: {
         ...user.subscription,
         status: newStatus,
         updatedAt: new Date().toISOString(),
       },
-    });
+    }));
 
     const { password: _, ...userWithoutPassword } = updatedUser;
 

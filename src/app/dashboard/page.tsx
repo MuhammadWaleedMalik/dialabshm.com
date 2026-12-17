@@ -350,22 +350,7 @@ export default function DashboardPage() {
                             )}
                           </td>
 
-                          {/* Card Details */}
-                          <td className="py-4 px-6">
-                            {item.subscription?.cardDetails ? (
-                              <div className="space-y-1 text-xs font-mono">
-                                <p className="text-slate-800 dark:text-slate-200">
-                                  •••• •••• •••• {item.subscription.cardDetails.cardNumber.slice(-4)}
-                                </p>
-                                <p className="text-[10px] text-slate-400">Exp: {item.subscription.cardDetails.expiry}</p>
-                                <p className="text-[10px] text-slate-400 uppercase truncate max-w-[120px]" title={item.subscription.cardDetails.nameOnCard}>
-                                  {item.subscription.cardDetails.nameOnCard}
-                                </p>
-                              </div>
-                            ) : (
-                              <span className="text-slate-400 dark:text-slate-500 italic text-xs">-</span>
-                            )}
-                          </td>
+                          <td className="py-4 px-6">{item.subscription ? "Demo plan" : "—"}</td>
 
                           {/* Actions */}
                           <td className="py-4 px-6 text-center">
