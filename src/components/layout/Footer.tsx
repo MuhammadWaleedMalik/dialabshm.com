@@ -17,7 +17,7 @@ export default function Footer() {
   // Dynamic Contact Information state
   const [contactInfo, setContactInfo] = useState({
     phone: "12345678",
-    email: "trade@dialabshm.com",
+    email: "contact@dialabshm.invalid",
     address: "No.998, Zhongguan Road, Zhenhai District, Ningbo, China",
     facebook: "https://www.facebook.com/ningbocrysdiam",
     linkedin: "https://www.linkedin.com/company/crysdiam",

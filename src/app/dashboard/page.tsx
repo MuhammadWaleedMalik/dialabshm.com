@@ -452,7 +452,7 @@ export default function DashboardPage() {
                         required
                         value={contactForm.email}
                         onChange={handleContactChange}
-                        placeholder="trade@dialabshm.com"
+                        placeholder="contact@dialabshm.invalid"
                         className="pl-9 pr-3 py-2.5 w-full text-sm bg-slate-50 dark:bg-[#090e1a] border border-slate-200 dark:border-slate-800 focus:border-amber-500 focus:outline-none rounded-xl text-slate-888 dark:text-white transition-colors"
                       />
                     </div>

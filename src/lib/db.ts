@@ -52,7 +52,7 @@ const DB_PATH = path.join(process.cwd(), "src", "lib", "db.json");
 // Default seeded contact information
 const DEFAULT_CONTACT_INFO: ContactInfo = {
   phone: "12345678",
-  email: "trade@dialabshm.com",
+  email: "contact@dialabshm.invalid",
   address: "No.998, Zhongguan Road, Zhenhai District, Ningbo, China",
   facebook: "https://www.facebook.com/ningbocrysdiam",
   linkedin: "https://www.linkedin.com/company/crysdiam",
@@ -78,7 +78,7 @@ function cleanData(data: DatabaseSchema): DatabaseSchema {
   const fields = cleaned.contactInfo as unknown as Record<string, unknown>;
   if (fields) {
     for (const key of Object.keys(fields)) {
-      if (key.toLowerCase().endsWith('email')) fields[key] = "dialabshm@info.com";
+      if (key.toLowerCase().endsWith('email')) fields[key] = "contact@dialabshm.invalid";
       if (key.toLowerCase().includes('phone')) fields[key] = '12345678';
       if (key === 'companyName') fields[key] = "dialabshm.com";
     }
